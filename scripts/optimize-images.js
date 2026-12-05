@@ -3,13 +3,13 @@
  * Run with: node scripts/optimize-images.js
  */
 
-const fs = require('fs');
-const path = require('path');
-const sharp = require('sharp');
-const glob = require('glob');
+import fs from 'node:fs';
+import { glob } from 'node:fs/promises';
+import path from 'node:path';
+import sharp from 'sharp';
 
 // Configuration
-const IMAGES_DIR = path.join(__dirname, '../public/images');
+const IMAGES_DIR = path.join(import.meta.dirname, '../public/images');
 const NODE_SCREENSHOTS_DIR = path.join(IMAGES_DIR, 'nodes');
 const MAX_WIDTH = 800; // Maximum width for node screenshots
 const QUALITY = 85; // JPEG/WebP quality (0-100)
@@ -81,26 +81,15 @@ async function processImage(imagePath) {
 async function processDirectory(directory, pattern = '**/*.{jpg,jpeg,png}') {
   ensureDirectoryExists(directory);
   
-  return new Promise((resolve) => {
-    glob(path.join(directory, pattern), async (err, files) => {
-      if (err) {
-        console.error('Error finding files:', err);
-        return resolve([]);
-      }
-      
-      console.log(`Found ${files.length} images to process in ${directory}`);
-      
-      const results = [];
-      for (const file of files) {
-        const result = await processImage(file);
-        if (result) {
-          results.push(result);
-        }
-      }
-      
-      resolve(results);
-    });
-  });
+  const results = [];
+  for await (const file of glob(pattern, { cwd: directory })) {
+    const result = await processImage(path.join(directory, file));
+    if (result) {
+      results.push(result);
+    }
+  }
+
+  return results;
 }
 
 // Format bytes to a human-readable string

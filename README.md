@@ -8,7 +8,7 @@ Live site: https://sheriff99yt.github.io/NodesPlusWebsite/
 
 - Vite + React + TypeScript
 - BrowserRouter with basename /NodesPlusWebsite (GitHub Pages project site)
-- Node.js 20
+- Node.js 24
 
 ## Routes
 
@@ -24,7 +24,7 @@ Questions go to the Discord server.
 ## Development
 
 Repo: Sheriff99yt/NodesPlusWebsite
-Use Node 20. Install, then run the Vite dev server.
+Use Node 24. Install, then run the Vite dev server.
 Local URL: http://localhost:5173/NodesPlusWebsite/
 Scripts: test, lint, build. Build typechecks, bundles, then prerenders routes from src/data/nodes.ts and writes sitemap.xml.
 
